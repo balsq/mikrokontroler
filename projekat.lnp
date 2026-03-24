@@ -1,0 +1,5 @@
+"gpio.obj",
+"main.obj",
+"timer.obj" 
+TO "projekat" 
+RAMSIZE(256) 

@@ -1,0 +1,73 @@
+C51 COMPILER V8.16   TIMER                                                                 11/26/2024 10:09:47 PAGE 1   
+
+
+C51 COMPILER V8.16, COMPILATION OF MODULE TIMER
+OBJECT MODULE PLACED IN timer.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE timer.c OPTIMIZE(0,SPEED) BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "at89c51rc2.h"
+   2          #include "timer.h"
+   3          
+   4          uint16_t br_prekida = 0;
+   5          uint8_t timer_flag = 0;         
+   6          uint8_t brzina = 1;
+   7          uint16_t forced_stop=0;
+   8          uint8_t signal_prekida=0;
+   9          
+  10          
+  11          void timer1_int(void) interrupt 3{
+  12   1              reset_timer1(0x48, 0x00);
+  13   1                      if(brzina == 1){
+  14   2                              if(++br_prekida == 5000){
+  15   3                                      timer_flag = 1;
+  16   3                                      br_prekida = 0;
+  17   3                              }
+  18   2                      } else if(brzina == 2){
+  19   2                              if(++br_prekida == 2500){
+  20   3                                      timer_flag = 1;
+  21   3                                      br_prekida = 0;
+  22   3                              }
+  23   2                      }
+  24   1              /*if(++forced_stop==15000)
+  25   1              {
+  26   1                      signal_prekida=1;
+  27   1                      forced_stop=0;
+  28   1              }*/
+  29   1      }
+  30          
+  31          void init_timer1(uint8_t tmod, uint8_t th1, uint8_t tl1){
+  32   1              TMOD |= tmod;
+  33   1              TH1 = th1;
+  34   1              TL1 = tl1;
+  35   1              ET1 = 1;
+  36   1              EA  = 1;
+  37   1      }
+  38          
+  39          void start_timer1(){
+  40   1              TR1 = 1;
+  41   1      }
+  42          void stop_timer1(){
+  43   1              TR1 = 0;
+  44   1      }
+  45          void reset_timer1(uint8_t th1, uint8_t tl1){
+  46   1              TH1 = th1;              
+  47   1              TL1 = tl1;
+  48   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    169    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+C51 COMPILER V8.16   TIMER                                                                 11/26/2024 10:09:47 PAGE 2   
+
+   DATA SIZE        =     12    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
